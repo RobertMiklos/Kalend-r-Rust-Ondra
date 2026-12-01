@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Harmonogram — Prosinec 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <main class="main-content">
+      <section class="calendar-card" aria-labelledby="calendar-title">
+        <header class="calendar-header">
+          <div class="calendar-heading-group">
+            <span class="calendar-eyebrow">Harmonogram</span>
+            <h1 id="calendar-title" class="calendar-title">Prosinec 2026</h1>
+          </div>
+          <p class="calendar-range">1. 12. – 31. 12. 2026</p>
+        </header>
+
+        <ul class="legend" aria-label="Legenda stavu dnů">
+          <li class="legend-item">
+            <span class="legend-swatch legend-swatch--free" aria-hidden="true"></span>
+            <span class="legend-label">Volno</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-swatch legend-swatch--reserved" aria-hidden="true"></span>
+            <span class="legend-label">Rezervováno</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-swatch legend-swatch--rust" aria-hidden="true"></span>
+            <span class="legend-label">RUST</span>
+          </li>
+        </ul>
+
+        <div class="calendar-weekdays" aria-hidden="true">
+          <div class="weekday-cell">Po</div>
+          <div class="weekday-cell">Út</div>
+          <div class="weekday-cell">St</div>
+          <div class="weekday-cell">Čt</div>
+          <div class="weekday-cell">Pá</div>
+          <div class="weekday-cell">So</div>
+          <div class="weekday-cell">Ne</div>
+        </div>
+
+        <div
+          id="calendar-grid"
+          class="calendar-grid"
+          role="grid"
+          aria-label="Kalendář pro prosinec 2026"
+        ></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">
+        Otevřením této webové stránky jste automaticky souhlasili s tímto harmonogramem a uvedeným zarezervováním. Zároveň berete na vědomí, že tento harmonogram je neplatný.
+      </p>
+    </footer>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
