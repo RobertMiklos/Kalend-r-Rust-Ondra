@@ -298,6 +298,17 @@ body {
   text-overflow: ellipsis;
 }
 
+.day-status-sub {
+  display: inline-block;
+  max-width: 100%;
+  font-size: clamp(0.48rem, 1.15vw, 0.62rem);
+  font-weight: 500;
+  color: rgba(254, 202, 202, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Priority RUST days (21. 12. & 22. 12.) */
 .day-card--rust {
   background: var(--day-rust-bg);
@@ -371,7 +382,7 @@ body {
 .corner-photo {
   pointer-events: auto;
   margin: 0;
-  height: clamp(68px, 10vw, 128px);
+  height: clamp(120px, 11.5vw, 230px);
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -400,7 +411,7 @@ body {
   }
 
   .corner-photo {
-    height: clamp(64px, 16vw, 112px);
+    height: min(200px, calc((100vw - 48px) / 3.5));
   }
 }
 
@@ -445,6 +456,10 @@ body {
   .day-rust-sub {
     font-size: clamp(0.45rem, 2vw, 0.56rem);
     letter-spacing: -0.02em;
+  }
+
+  .day-status-sub {
+    font-size: clamp(0.42rem, 1.8vw, 0.52rem);
   }
 
   .day-rust-title {

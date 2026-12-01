@@ -40,7 +40,7 @@
       statusDescription = "RUST — Rezervováno";
     } else if (isMonday) {
       stateClass = "day-card--reserved";
-      statusDescription = "Rezervováno";
+      statusDescription = "Rezervováno (Bert)";
     }
 
     card.className = `day-card ${stateClass}`;
@@ -92,7 +92,11 @@
       statusPill.className = "day-status-pill";
       statusPill.textContent = "Rezervováno";
 
-      body.appendChild(statusPill);
+      const statusSub = document.createElement("span");
+      statusSub.className = "day-status-sub";
+      statusSub.textContent = "Bert";
+
+      body.append(statusPill, statusSub);
       card.appendChild(body);
     }
 
