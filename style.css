@@ -19,6 +19,13 @@
   --day-reserved-text: #fecaca;
   --day-reserved-tag: #fca5a5;
 
+  --day-lea-bg: rgba(236, 72, 153, 0.22);
+  --day-lea-bg-hover: rgba(236, 72, 153, 0.32);
+  --day-lea-border: rgba(244, 114, 182, 0.5);
+  --day-lea-text: #fbcfe8;
+  --day-lea-tag: #f9a8d4;
+  --day-lea-sub: rgba(251, 207, 232, 0.78);
+
   --day-rust-bg: linear-gradient(145deg, rgba(255, 68, 28, 0.34), rgba(220, 20, 48, 0.28));
   --day-rust-bg-hover: linear-gradient(145deg, rgba(255, 78, 36, 0.44), rgba(230, 28, 56, 0.36));
   --day-rust-border: #ff4b2b;
@@ -183,6 +190,11 @@ body {
   box-shadow: 0 0 10px rgba(255, 75, 43, 0.55);
 }
 
+.legend-swatch--lea {
+  background: rgba(236, 72, 153, 0.48);
+  border: 1px solid var(--day-lea-border);
+}
+
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -307,6 +319,42 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.day-event-title {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(0.58rem, 1.45vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pink Lea reservation days (23. 12. & 24. 12.) */
+.day-card--lea {
+  background: var(--day-lea-bg);
+  border-color: var(--day-lea-border);
+}
+
+.day-card--lea:hover {
+  background: var(--day-lea-bg-hover);
+  border-color: rgba(244, 114, 182, 0.75);
+}
+
+.day-card--lea .day-number {
+  color: var(--day-lea-text);
+}
+
+.day-card--lea .day-status-pill {
+  color: var(--day-lea-tag);
+}
+
+.day-card--lea .day-status-sub {
+  color: var(--day-lea-sub);
 }
 
 /* Priority RUST days (21. 12. & 22. 12.) */
@@ -447,9 +495,13 @@ body {
 
   .day-spacer,
   .day-card {
-    min-height: 58px;
+    min-height: 64px;
     border-radius: 9px;
     padding: 5px 4px;
+  }
+
+  .day-event-title {
+    font-size: clamp(0.5rem, 2.2vw, 0.64rem);
   }
 
   .day-status-pill,

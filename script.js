@@ -5,9 +5,18 @@
   const END_DAY = 31;
   const TODAY_DAY = 1; // 1. prosince 2026
   const RUST_DAYS = new Set([21, 22]);
+  const ROB_RUN_DAYS = new Set([18, 19, 20]);
+  const LEA_DAYS = new Set([23, 24]);
 
   const gridEl = document.getElementById("calendar-grid");
   if (!gridEl) return;
+
+  const createSpan = (className, text) => {
+    const el = document.createElement("span");
+    el.className = className;
+    el.textContent = text;
+    return el;
+  };
 
   // Convert JS Date.getDay() (0 = Sunday .. 6 = Saturday) to Monday-first (0 = Po .. 6 = Ne)
   const firstDayDate = new Date(YEAR, MONTH_INDEX, START_DAY);
@@ -26,6 +35,8 @@
     const date = new Date(YEAR, MONTH_INDEX, day);
     const isMonday = date.getDay() === 1;
     const isRustDay = RUST_DAYS.has(day);
+    const isRobRunDay = ROB_RUN_DAYS.has(day);
+    const isLeaDay = LEA_DAYS.has(day);
     const isToday = day === TODAY_DAY;
 
     const card = document.createElement("article");
@@ -38,6 +49,12 @@
     if (isRustDay) {
       stateClass = "day-card--rust";
       statusDescription = "RUST — Rezervováno";
+    } else if (isRobRunDay) {
+      stateClass = "day-card--reserved";
+      statusDescription = "Rob Run — Rezervováno (Bert)";
+    } else if (isLeaDay) {
+      stateClass = "day-card--lea";
+      statusDescription = "Rezervováno (Lea)";
     } else if (isMonday) {
       stateClass = "day-card--reserved";
       statusDescription = "Rezervováno (Bert)";
@@ -73,30 +90,35 @@
     if (isRustDay) {
       const body = document.createElement("div");
       body.className = "day-body";
-
-      const rustLabel = document.createElement("span");
-      rustLabel.className = "day-rust-title";
-      rustLabel.textContent = "RUST";
-
-      const subLabel = document.createElement("span");
-      subLabel.className = "day-rust-sub";
-      subLabel.textContent = "Rezervováno";
-
-      body.append(rustLabel, subLabel);
+      body.append(
+        createSpan("day-rust-title", "RUST"),
+        createSpan("day-rust-sub", "Rezervováno")
+      );
+      card.appendChild(body);
+    } else if (isRobRunDay) {
+      const body = document.createElement("div");
+      body.className = "day-body";
+      body.append(
+        createSpan("day-event-title", "Rob Run"),
+        createSpan("day-status-pill", "Rezervováno"),
+        createSpan("day-status-sub", "Bert")
+      );
+      card.appendChild(body);
+    } else if (isLeaDay) {
+      const body = document.createElement("div");
+      body.className = "day-body";
+      body.append(
+        createSpan("day-status-pill", "Rezervováno"),
+        createSpan("day-status-sub", "Lea")
+      );
       card.appendChild(body);
     } else if (isMonday) {
       const body = document.createElement("div");
       body.className = "day-body";
-
-      const statusPill = document.createElement("span");
-      statusPill.className = "day-status-pill";
-      statusPill.textContent = "Rezervováno";
-
-      const statusSub = document.createElement("span");
-      statusSub.className = "day-status-sub";
-      statusSub.textContent = "Bert";
-
-      body.append(statusPill, statusSub);
+      body.append(
+        createSpan("day-status-pill", "Rezervováno"),
+        createSpan("day-status-sub", "Bert")
+      );
       card.appendChild(body);
     }
 
